@@ -30,7 +30,7 @@ export class ClassifiedLeadsClient extends GeneratedRestClient {
   }
 
   async getAllClassifiedLeads(
-    acceptEncoding?: string,
+    acceptEncoding?: NonNullable<GetAllClassifiedLeadsData["headers"]>["Accept-Encoding"],
     query?: GetAllClassifiedLeadsData["query"],
     accessToken?: string,
     requestOptions?: RequestOptions
@@ -46,8 +46,8 @@ export class ClassifiedLeadsClient extends GeneratedRestClient {
   }
 
   async getClassifiedLeadsByItemId(
-    itemId: string,
-    acceptEncoding?: string,
+    itemId: NonNullable<GetClassifiedLeadsByItemIdData["path"]>["itemId"],
+    acceptEncoding?: NonNullable<GetClassifiedLeadsByItemIdData["headers"]>["Accept-Encoding"],
     query?: GetClassifiedLeadsByItemIdData["query"],
     accessToken?: string,
     requestOptions?: RequestOptions
