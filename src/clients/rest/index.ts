@@ -14,3 +14,4 @@
 
 export { GeneratedRestClient } from "./generatedRestClient.js";
 export { ClassifiedLeadsClient } from "./classifiedLeadsClient.js";
+export { NegotiationClient } from "./negotiationClient.js";

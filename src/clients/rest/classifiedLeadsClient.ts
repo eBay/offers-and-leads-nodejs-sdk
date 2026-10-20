@@ -35,12 +35,12 @@ export class ClassifiedLeadsClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getAllClassifiedLeads({
         client: this.client,
         throwOnError: true,
         query,
-        headers: { ...this.headers(requestOptions), ...(acceptEncoding === undefined ? {} : { "Accept-Encoding": acceptEncoding }) },
+        headers: { ...this.headers(accessToken, requestOptions), ...(acceptEncoding === undefined ? {} : { "Accept-Encoding": acceptEncoding }) },
       })
     );
   }
@@ -52,13 +52,13 @@ export class ClassifiedLeadsClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getClassifiedLeadsByItemId({
         client: this.client,
         throwOnError: true,
         path: { itemId },
         query,
-        headers: { ...this.headers(requestOptions), ...(acceptEncoding === undefined ? {} : { "Accept-Encoding": acceptEncoding }) },
+        headers: { ...this.headers(accessToken, requestOptions), ...(acceptEncoding === undefined ? {} : { "Accept-Encoding": acceptEncoding }) },
       })
     );
   }

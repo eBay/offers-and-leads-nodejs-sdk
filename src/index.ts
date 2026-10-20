@@ -14,10 +14,11 @@
 
 export { OffersAndLeadsClient } from "./offersAndLeadsClient.js";
 export type { OffersAndLeadsConfiguration } from "./configuration/index.js";
-export { TokenContext, RequestOptions, KiotaAuthProvider } from "./configuration/index.js";
+export { DEFAULT_ALLOWED_HOSTS, RequestOptions, KiotaAuthProvider } from "./configuration/index.js";
 export {
   GeneratedRestClient,
   ClassifiedLeadsClient,
+  NegotiationClient,
 } from "./clients/rest/index.js";
 export {
   DynamicGraphQLClient,

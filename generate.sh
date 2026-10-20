@@ -89,6 +89,12 @@ npx --yes \
   -p @hey-api/client-fetch@0.13.1 \
   openapi-ts -i .openapi-ts-work/classified-leads.json -o src/generated/classified-leads -c @hey-api/client-fetch
 
+echo "Generating negotiation API client..."
+npx --yes \
+  -p @hey-api/openapi-ts@0.70.0 \
+  -p @hey-api/client-fetch@0.13.1 \
+  openapi-ts -i .openapi-ts-work/negotiation.json -o src/generated/negotiation -c @hey-api/client-fetch
+
 echo "Generating typed GraphQL SDK..."
 npx --yes \
   -p @graphql-codegen/cli@7.4.1 \

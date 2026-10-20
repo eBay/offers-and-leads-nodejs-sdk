@@ -20,5 +20,6 @@ export type OffersAndLeadsConfiguration = {
   allowedHosts?: string[];
   defaultRequestOptions?: RequestOptions;
   classifiedLeadsBaseUrl?: string;
+  negotiationBaseUrl?: string;
   graphQLBaseUrl?: string;
 };
