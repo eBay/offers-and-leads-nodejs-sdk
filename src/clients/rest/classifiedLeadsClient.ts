@@ -17,6 +17,11 @@ import type { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js
 import type { RequestOptions } from "../../configuration/requestOptions.js";
 import type { OffersAndLeadsConfiguration } from "../../configuration/offersAndLeadsConfiguration.js";
 import {
+  createClient as createHeyApiClient,
+  createConfig as createHeyApiConfig,
+  type Client as HeyApiClient,
+} from "../../generated/classified-leads/client/index.js";
+import {
   getAllClassifiedLeads,
   getClassifiedLeadsByItemId,
   type GetAllClassifiedLeadsData,
@@ -24,9 +29,10 @@ import {
 } from "../../generated/classified-leads/index.js";
 
 /** Typed classified-leads REST wrapper. One method per operationId over the generated hey-api client. */
-export class ClassifiedLeadsClient extends GeneratedRestClient {
+export class ClassifiedLeadsClient extends GeneratedRestClient<HeyApiClient> {
   constructor(config: OffersAndLeadsConfiguration, auth: KiotaAuthProvider) {
-    super(config.classifiedLeadsBaseUrl ?? "https://apiz.ebay.com/sell/leads/v1", auth, config);
+    const baseUrl = config.classifiedLeadsBaseUrl ?? "https://apiz.ebay.com/sell/leads/v1";
+    super(createHeyApiClient(createHeyApiConfig({ baseUrl })), auth, config);
   }
 
   async getAllClassifiedLeads(

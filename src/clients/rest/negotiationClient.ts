@@ -17,6 +17,11 @@ import type { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js
 import type { RequestOptions } from "../../configuration/requestOptions.js";
 import type { OffersAndLeadsConfiguration } from "../../configuration/offersAndLeadsConfiguration.js";
 import {
+  createClient as createHeyApiClient,
+  createConfig as createHeyApiConfig,
+  type Client as HeyApiClient,
+} from "../../generated/negotiation/client/index.js";
+import {
   findEligibleItems,
   sendOfferToInterestedBuyers,
   type FindEligibleItemsData,
@@ -24,9 +29,10 @@ import {
 } from "../../generated/negotiation/index.js";
 
 /** Typed negotiation REST wrapper. One method per operationId over the generated hey-api client. */
-export class NegotiationClient extends GeneratedRestClient {
+export class NegotiationClient extends GeneratedRestClient<HeyApiClient> {
   constructor(config: OffersAndLeadsConfiguration, auth: KiotaAuthProvider) {
-    super(config.negotiationBaseUrl ?? "https://api.ebay.com/sell/negotiation/v1", auth, config);
+    const baseUrl = config.negotiationBaseUrl ?? "https://api.ebay.com/sell/negotiation/v1";
+    super(createHeyApiClient(createHeyApiConfig({ baseUrl })), auth, config);
   }
 
   async findEligibleItems(
