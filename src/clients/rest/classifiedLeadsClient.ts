@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import { GeneratedRestClient } from "./generatedRestClient.js";
+import { assertTrustedUrl } from "../../configuration/allowedHosts.js";
 import type { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js";
 import type { RequestOptions } from "../../configuration/requestOptions.js";
 import type { OffersAndLeadsConfiguration } from "../../configuration/offersAndLeadsConfiguration.js";
@@ -32,7 +33,8 @@ import {
 export class ClassifiedLeadsClient extends GeneratedRestClient<HeyApiClient> {
   constructor(config: OffersAndLeadsConfiguration, auth: KiotaAuthProvider) {
     const baseUrl = config.classifiedLeadsBaseUrl ?? "https://apiz.ebay.com/sell/leads/v1";
-    super(createHeyApiClient(createHeyApiConfig({ baseUrl })), auth, config);
+    assertTrustedUrl(baseUrl, config.allowedHosts);
+    super(createHeyApiClient(createHeyApiConfig({ baseUrl })), auth, config, baseUrl);
   }
 
   async getAllClassifiedLeads(
