@@ -46,7 +46,6 @@ export class NegotiationClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       findEligibleItems({
         client: this.client,
-        throwOnError: true,
         query,
         headers: { ...this.headers(accessToken, requestOptions), "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
       })
@@ -62,7 +61,6 @@ export class NegotiationClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       sendOfferToInterestedBuyers({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json", "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
       })
