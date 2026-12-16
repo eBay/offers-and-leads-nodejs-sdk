@@ -38,7 +38,7 @@ export type AmountInput = {
   /** A three-letter ISO 4217 code that indicates the currency of the amount in the **value** field. */
   currency: CurrencyAlpha3Code;
   /** The monetary amount, in the currency specified by the **currency** field. */
-  value: unknown;
+  value: string;
 };
 
 /** The base request type for the **buyerNegotiationHistory** query. This type is used to define the filters for the response payload. */
@@ -1050,7 +1050,7 @@ export type AcceptOfferMutationVariables = Exact<{
 
 
 export type AcceptOfferMutation = { acceptOffer:
-    | { __typename: 'AcceptOfferSent', offer: { offerId: string, status: OfferStatus, offerCreatorRole: NegotiationParticipantRole, quantity: number, updatedAt: string, createdAt: string, expiresAt: string | null, message: string | null, offerCreatorUser: { userId: string, username: string | null, newUser: boolean | null, userCreatedAt: string | null, shippingZone: { countryCode: CountryAlpha2Code | null, postalCode: string | null, stateOrProvince: string | null } | null, individualIdentityProfile: { email: string | null, firstName: string | null, lastName: string | null, middleName: string | null, primaryPhone: { countryCode: CountryAlpha2Code | null, dialCode: string | null, phoneNumberType: string | null, phoneNumber: string | null } | null, profileAddress: { addressLine1: string | null, addressLine2: string | null, city: string | null, countryCode: CountryAlpha2Code | null, postalCode: string | null, stateOrProvince: string | null } | null } | null }, offerPrice: { converted: { currency: CurrencyAlpha3Code | null, value: unknown } | null, original: { currency: CurrencyAlpha3Code | null, value: unknown } | null } }, purchaseReference: { __typename: 'ItemCommitment', itemCommitmentId: string } | null }
+    | { __typename: 'AcceptOfferSent', offer: { offerId: string, status: OfferStatus, offerCreatorRole: NegotiationParticipantRole, quantity: number, updatedAt: string, createdAt: string, expiresAt: string | null, message: string | null, offerCreatorUser: { userId: string, username: string | null, newUser: boolean | null, userCreatedAt: string | null, shippingZone: { countryCode: CountryAlpha2Code | null, postalCode: string | null, stateOrProvince: string | null } | null, individualIdentityProfile: { email: string | null, firstName: string | null, lastName: string | null, middleName: string | null, primaryPhone: { countryCode: CountryAlpha2Code | null, dialCode: string | null, phoneNumberType: string | null, phoneNumber: string | null } | null, profileAddress: { addressLine1: string | null, addressLine2: string | null, city: string | null, countryCode: CountryAlpha2Code | null, postalCode: string | null, stateOrProvince: string | null } | null } | null }, offerPrice: { converted: { currency: CurrencyAlpha3Code | null, value: string } | null, original: { currency: CurrencyAlpha3Code | null, value: string } | null } }, purchaseReference: { __typename: 'ItemCommitment', itemCommitmentId: string } | null }
     | { __typename: 'OfferBusinessRulesViolated', errorCode: string, errorMessage: string, violations: Array<
         | { ruleDescription: string }
         | { ruleDescription: string }
@@ -1097,7 +1097,7 @@ export type BuyerNegotiationHistoryQueryVariables = Exact<{
 }>;
 
 
-export type BuyerNegotiationHistoryQuery = { buyerNegotiationHistory: { __typename: 'BuyerNegotiationHistorySuccess', itemNegotiations: Array<{ item: { itemId: string }, negotiations: Array<{ negotiationId: string, offers: Array<{ offerId: string, status: OfferStatus, offerCreatorRole: NegotiationParticipantRole, quantity: number, createdAt: string, updatedAt: string, expiresAt: string | null, message: string | null, offerPrice: { original: { value: unknown, currency: CurrencyAlpha3Code | null } | null, converted: { value: unknown, currency: CurrencyAlpha3Code | null } | null } }>, latestOffer: { offerId: string, status: OfferStatus, offerCreatorRole: NegotiationParticipantRole, quantity: number, createdAt: string, updatedAt: string, expiresAt: string | null, offerPrice: { original: { value: unknown, currency: CurrencyAlpha3Code | null } | null, converted: { value: unknown, currency: CurrencyAlpha3Code | null } | null } }, offerCapabilities: Array<{ negotiable: boolean }>, target: { __typename: 'Item', itemId: string } }> }>, pagination: { nextCursor: string | null, previousCursor: string | null } } };
+export type BuyerNegotiationHistoryQuery = { buyerNegotiationHistory: { __typename: 'BuyerNegotiationHistorySuccess', itemNegotiations: Array<{ item: { itemId: string }, negotiations: Array<{ negotiationId: string, offers: Array<{ offerId: string, status: OfferStatus, offerCreatorRole: NegotiationParticipantRole, quantity: number, createdAt: string, updatedAt: string, expiresAt: string | null, message: string | null, offerPrice: { original: { value: string, currency: CurrencyAlpha3Code | null } | null, converted: { value: string, currency: CurrencyAlpha3Code | null } | null } }>, latestOffer: { offerId: string, status: OfferStatus, offerCreatorRole: NegotiationParticipantRole, quantity: number, createdAt: string, updatedAt: string, expiresAt: string | null, offerPrice: { original: { value: string, currency: CurrencyAlpha3Code | null } | null, converted: { value: string, currency: CurrencyAlpha3Code | null } | null } }, offerCapabilities: Array<{ negotiable: boolean }>, target: { __typename: 'Item', itemId: string } }> }>, pagination: { nextCursor: string | null, previousCursor: string | null } } };
 
 export type CounterOfferMutationVariables = Exact<{
   input: CounterOfferInput;
@@ -1105,7 +1105,7 @@ export type CounterOfferMutationVariables = Exact<{
 
 
 export type CounterOfferMutation = { counterOffer:
-    | { __typename: 'CounterOfferSent', offer: { offerId: string, offerCreatorRole: NegotiationParticipantRole, status: OfferStatus, quantity: number, createdAt: string, updatedAt: string, expiresAt: string | null, message: string | null, offerPrice: { original: { value: unknown, currency: CurrencyAlpha3Code | null } | null, converted: { value: unknown, currency: CurrencyAlpha3Code | null } | null } } }
+    | { __typename: 'CounterOfferSent', offer: { offerId: string, offerCreatorRole: NegotiationParticipantRole, status: OfferStatus, quantity: number, createdAt: string, updatedAt: string, expiresAt: string | null, message: string | null, offerPrice: { original: { value: string, currency: CurrencyAlpha3Code | null } | null, converted: { value: string, currency: CurrencyAlpha3Code | null } | null } } }
     | { __typename: 'OfferBusinessRulesViolated', errorCode: string, errorMessage: string, violations: Array<
         | { ruleDescription: string }
         | { ruleDescription: string }
@@ -1153,7 +1153,7 @@ export type DeclineOfferMutationVariables = Exact<{
 
 
 export type DeclineOfferMutation = { declineOffer:
-    | { __typename: 'DeclineOfferSent', offer: { offerId: string, createdAt: string, expiresAt: string | null, message: string | null, quantity: number, status: OfferStatus, updatedAt: string, offerCreatorRole: NegotiationParticipantRole, offerPrice: { converted: { currency: CurrencyAlpha3Code | null, value: unknown } | null, original: { currency: CurrencyAlpha3Code | null, value: unknown } | null }, offerCreatorUser: { userId: string } } }
+    | { __typename: 'DeclineOfferSent', offer: { offerId: string, createdAt: string, expiresAt: string | null, message: string | null, quantity: number, status: OfferStatus, updatedAt: string, offerCreatorRole: NegotiationParticipantRole, offerPrice: { converted: { currency: CurrencyAlpha3Code | null, value: string } | null, original: { currency: CurrencyAlpha3Code | null, value: string } | null }, offerCreatorUser: { userId: string } } }
     | { __typename: 'OfferBusinessRulesViolated', errorCode: string, errorMessage: string, violations: Array<
         | { ruleDescription: string }
         | { ruleDescription: string }
@@ -1201,7 +1201,7 @@ export type MakeOfferMutationVariables = Exact<{
 
 
 export type MakeOfferMutation = { makeOffer:
-    | { __typename: 'MakeOfferSent', offer: { offerId: string, offerCreatorRole: NegotiationParticipantRole, status: OfferStatus, quantity: number, createdAt: string, updatedAt: string, expiresAt: string | null, message: string | null, offerPrice: { original: { value: unknown, currency: CurrencyAlpha3Code | null } | null, converted: { value: unknown, currency: CurrencyAlpha3Code | null } | null }, offerCreatorUser: { userId: string } } }
+    | { __typename: 'MakeOfferSent', offer: { offerId: string, offerCreatorRole: NegotiationParticipantRole, status: OfferStatus, quantity: number, createdAt: string, updatedAt: string, expiresAt: string | null, message: string | null, offerPrice: { original: { value: string, currency: CurrencyAlpha3Code | null } | null, converted: { value: string, currency: CurrencyAlpha3Code | null } | null }, offerCreatorUser: { userId: string } } }
     | { __typename: 'OfferBusinessRulesViolated', errorCode: string, errorMessage: string, violations: Array<
         | { ruleDescription: string }
         | { ruleDescription: string }
@@ -1248,7 +1248,7 @@ export type SellerNegotiationHistoryQueryVariables = Exact<{
 }>;
 
 
-export type SellerNegotiationHistoryQuery = { sellerNegotiationHistory: { __typename: 'SellerNegotiationHistorySuccess', itemNegotiations: Array<{ item: { itemId: string, sku: string | null, userNotes: Array<{ note: string, orderLineItemId: string | null }> }, negotiations: Array<{ negotiationId: string, offers: Array<{ offerId: string, status: OfferStatus, offerCreatorRole: NegotiationParticipantRole, message: string | null }>, latestOffer: { offerId: string, status: OfferStatus, offerCreatorRole: NegotiationParticipantRole, quantity: number, updatedAt: string, expiresAt: string | null, createdAt: string, message: string | null, offerPrice: { converted: { currency: CurrencyAlpha3Code | null, value: unknown } | null, original: { currency: CurrencyAlpha3Code | null, value: unknown } | null } } }> }>, pagination: { nextCursor: string | null, previousCursor: string | null } } };
+export type SellerNegotiationHistoryQuery = { sellerNegotiationHistory: { __typename: 'SellerNegotiationHistorySuccess', itemNegotiations: Array<{ item: { itemId: string, sku: string | null, userNotes: Array<{ note: string, orderLineItemId: string | null }> }, negotiations: Array<{ negotiationId: string, offers: Array<{ offerId: string, status: OfferStatus, offerCreatorRole: NegotiationParticipantRole, message: string | null }>, latestOffer: { offerId: string, status: OfferStatus, offerCreatorRole: NegotiationParticipantRole, quantity: number, updatedAt: string, expiresAt: string | null, createdAt: string, message: string | null, offerPrice: { converted: { currency: CurrencyAlpha3Code | null, value: string } | null, original: { currency: CurrencyAlpha3Code | null, value: string } | null } } }> }>, pagination: { nextCursor: string | null, previousCursor: string | null } } };
 
 
 export const AcceptOfferDocument = gql`
