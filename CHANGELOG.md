@@ -1,5 +1,11 @@
 # ChangeLog
 
+## 0.6.0 (12/16/2026)
+
+### Breaking changes
+
+- GraphQL types no longer use `unknown` for custom scalars. `Amount.value` and `AmountInput.value` are now `string`. Code that passed a number where the API expects a `Decimal` no longer type-checks: pass a string such as `"25.00"`.
+
 ## 0.5.1 (12/14/2026)
 
 ### Fixed
